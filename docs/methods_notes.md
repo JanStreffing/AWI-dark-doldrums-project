@@ -611,6 +611,13 @@ A running log, started 2026-11-05. Every method decision, parameter, convention 
 - Limits: daily-mean msl at 2.5 deg; msl reduction over the Andes and the South African plateau (lowest s-G correlation, 0.77, in AR_C and ZA); some coarse CMIP6 grids have 2-6 cells in NZ and AU_SW; the null for IFS-FESOM2-SR comes from the 100 km control.
 - Paper figure: `scripts/southern/plot_southern.py` (fig:southern) in the paper repo.
 
+## 14e. CMIP6 model list and data citations (2026-11-28, Jan)
+
+- Practice checked on 7 NCC Articles with CMIP6 ensembles (2022-2024): model list in a Supplementary table, no per-model data DOIs in the main reference list, Data availability with an ESGF link; Nature's general guide excludes Methods and SI references from the 50-reference guideline.
+- Script `dunkelflaute/scripts/cmip6/data_citations.py`: reads the used-file lists (`results/cmip6/used_files/{A..F}_*.txt`), one dataset per activity/institution/source/experiment (105 datasets, 27 models; 7 models only in LUMIP), DOIs from the DataCite API by exact title "<inst> <source> model output prepared for CMIP6 <activity> <experiment>" with prefix 10.22033, fallback for titles that spell the source differently (UKESM1.0-LL, MPIESM1.2-LR, MRI-ESM2.0, KACE1.0-G, GISS-E2.1G) by normalised name. GFDL-CM4 historical has the non-standard title "NOAA-GFDL GFDL-CM4 model output historical" and was resolved by hand: 10.22033/ESGF/CMIP6.8594 (checked on api.datacite.org/dois/<doi>).
+- Outputs: `results/cmip6/data_citations.json`; `paper/cmip6_data.bib` (one @misc per dataset, author names with LaTeX accents so BibTeX forms initials, howpublished Earth System Grid Federation, DOI URL); `paper/tables/tab_cmip6_models.tex` (Supplementary Table "CMIP6 models and datasets used"; member column shows the one member of the non-LUMIP analyses, a dash for LUMIP-only models, because LUMIP averages all members of each pair). Re-run the script if the used-file lists change; the table and bib are generated, not edited by hand.
+- Paper: Table 1 footnote d and Data availability point to the table; the Supplement uses `\bibliography{references,cmip6_data}`; Acknowledgements carry the standard WCRP/ESGF sentence.
+
 ## 15. Gridded per-K maps and the aggregation scale
 
 - Grid: `REGION_SET=grid5` in `dunkelflaute/scripts/regions/regions.py` replaces the 24 named regions with 5 x 5 deg boxes over 20-70 N (half-open edges), kept where the ERA5 land fraction is at least 0.25. That gives 420 boxes, plus DE. The box list is cached in `dunkelflaute/data/regions_grid5/grid5_boxes.json`. Everything else in the region pipeline is unchanged: land mask, z0, log law to 100 m, QM, CF curves, solar v7 for AWI-CM3, native `ssrd` for EERIE.
