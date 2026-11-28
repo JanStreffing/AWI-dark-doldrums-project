@@ -93,25 +93,27 @@ Written 2026-10-28, after taking over the intern project (Jing/Amanda Wang, Sep 
 
 ## Paper 1 submission checklist (2026-11-24)
 
-Status: main text 2,936 words in running text on 2026-11-27, after the abstract and introduction rework (3,041 with the
-subsection headings; limit 3,000), 6 main figures (cap), 7 Extended Data figures (of 10), Extended Data and
-Supplement in citation order, clean build, no struck text left. Gerrit's comments and Thomas's gradient-wind question
-are answered in the text.
+Status: main text 2,970 words in running text on 2026-11-28, after Jan's full once-over and the mechanism trim
+(limit 3,000), 6 main figures (cap), 7 Extended Data figures (of 10),
+Extended Data and Supplement in citation order, clean build on Overleaf (latexmkrc, xr bibcite guard), no struck
+text left. Gerrit's comments and Thomas's gradient-wind question are answered in the text. CMIP6 models and their
+105 dataset DOIs in Supplementary Table S8 (`scripts/cmip6/data_citations.py`).
 
 ### Blocking submission
-- [ ] Trim `paper/sections/results_mechanism.tex` by about 50-80 words (Jan 2026-11-27). It has 1,243 of the about 3,000 main-text words (41 %, nearly three times the signal section), so the cut buys margin under the limit if headings count and balances the Results. The introduction (465 words, about 15 %) stays as it is. Propose each cut as old -> new wording for Jan to approve.
+- [x] Trim `paper/sections/results_mechanism.tex` (done 2026-11-28, 3,114 -> 2,970 running words). Cuts proposed, checked by an independent reviewer and approved by Jan: winter-mean G sentence (ED Fig. 3 now cited in 1.6), station and EC-Earth3 sentences in 1.6, 1000 hPa ratio to G (agreement now stated as wind speed, tab:levels), afforestation qualifier, Germany sentences merged, frequency-part median and a repeated "main Dunkelflaute regime".
 - [ ] Fill the back-matter placeholders in `paper/main.tex`:
   - [ ] Zenodo DOI for the data (event series, per-K fields, figure data).
   - [x] GitHub URL: https://github.com/JanStreffing/dunkelflaute-warming (public, MIT, created 2026-11-24, fresh history; first snapshot of the analysis scripts, job scripts, figure scripts and CMIP6 file lists pushed; clone at `/work/ab0246/a270092/software/dunkelflaute-warming`). URL in the Code availability.
-  - [ ] Before submission: refresh the snapshot if code changed, then tag `submission-v1` and push the tag.
+  - [ ] Before submission: refresh the snapshot if code changed (refreshed and pushed 2026-11-28, edf32ec; README with the new title 860afde), then tag `submission-v1` and push the tag.
   - [ ] Zenodo DOI for the code: connect the repository to Zenodo (GitHub integration) so the `submission-v1` release gets a DOI, or reserve a DOI by hand.
   - [ ] Funding of the authors (Acknowledgements): J.S. done 2026-11-24 (EERIE, LIQUIDICE, CAP7); the other authors asked in the final-round email.
   - [ ] Access route for the EERIE and the 9/31 km AWI-CM3 output (source comment in Data availability); decide whether the 100 km runs go to Zenodo or stay "on request".
-- [ ] Co-author sign-off on the current version. Diff since `first-draft`: `paper/diff_first-draft_to_2026-11-17.pdf` (rebuild with `scripts/make_diff.sh` before sending). Send the gradient-wind email to Thomas and the others.
+- [ ] Co-author sign-off on the current version. Diff since the version sent on 24 November: `paper/diff_2026-11-24_to_2026-11-28.pdf` (51 pages, `bash scripts/make_diff.sh <ref>`; rebuild after the trim). Send the gradient-wind email to Thomas and the others.
+  - [ ] Recheck the Ghosh et al. preprint (IFS-FESOM) for a journal version just before submission.
 - [ ] Nature Climate Change formalities (check on the journal's author pages with a login; the public content-types page redirected):
   - [x] Abstract length: Article allows up to 150 words, unreferenced; ours 138 (checked 2026-11-24 on the content-types page; the 70-word limit is for Brief Communications).
   - [x] Reference count: Article guideline up to 50; ours 43 in the main paper.
-  - [x] Main text up to 3,000 words excluding abstract, Methods, references and legends (ours about 2,900); up to 6 display items (6); introduction without heading, Results and Methods with subheadings, Discussion without (all as required).
+  - [x] Main text up to 3,000 words excluding abstract, Methods, references and legends (ours 2,970 on 2026-11-28 after the trim, texcount -brief -total over introduction, results_*, conclusions); up to 6 display items (6); introduction without heading, Results and Methods with subheadings, Discussion without (all as required).
   - [x] Supplementary Information as a separate file (`paper/supplement.tex`, 2026-11-24).
   - [ ] Cover letter.
   - [ ] Nature Portfolio reporting summary and editorial policy checklist.
@@ -125,7 +127,7 @@ are answered in the text.
 
 ### Housekeeping (not blocking)
 - [ ] Prepare the Zenodo archive contents: event series, figure data, CMIP6 file lists (`dunkelflaute/results/cmip6/used_files/`).
-- [ ] CMIP6 copy to `/work/ab0246/cmip6/data` (job 29242711, about 6 TB; the 1,675 LUMIP and C4MIP files are already copied and verified): check the job's verification, then commit the file lists, `scripts/cmip6/used_files.py` and `jobs/copy_cmip6_used.sbatch`.
+- [x] CMIP6 copy to `/work/ab0246/cmip6/data` (job 29242711 left 3,320 MPI-ESM1-2-LR LUMIP files behind on "Too many levels of symbolic links"; they read as plain files on 2026-11-28 and job 29347485, `jobs/copy_cmip6_missing.sbatch`, copied them). All 18,374 files of ALL.txt present with source sizes, 0 symlinks; `results/cmip6/used_files/missing_after_copy.txt` empty. Still to commit: `jobs/copy_cmip6_missing.sbatch` and the empty missing list, with the next analysis commit.
 - [ ] Overleaf: post the replies to Gerrit's comments and resolve them.
 
 ## Todo
