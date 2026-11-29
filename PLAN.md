@@ -117,7 +117,7 @@ text left. Gerrit's comments and Thomas's gradient-wind question are answered in
   - [x] Supplementary Information as a separate file (`paper/supplement.tex`, 2026-11-24).
   - [ ] Cover letter.
   - [ ] Nature Portfolio reporting summary and editorial policy checklist.
-  - [ ] ORCIDs and final affiliations.
+  - [ ] ORCIDs and final affiliations. ORCIDs from the public registry (2026-11-29): Streffing 0000-0001-9515-3322, Chen 0009-0007-2310-8099, Jung 0000-0002-2651-1293, Lohmann 0000-0003-2089-733X, Wang 0009-0003-6689-5978 (created 2026-11-29, checked on the registry). All five in the Zenodo metadata draft. Affiliations stay as they are (Jing: AWI, where the work was done; no present address).
 
 ### Open decisions (Jan)
 - [x] Number density of the Results: signal 8.8 -> 7.1, mechanism 8.0 -> 6.2 numbers per 100 words (2026-11-24).
