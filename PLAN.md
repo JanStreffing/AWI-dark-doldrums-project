@@ -126,7 +126,7 @@ text left. Gerrit's comments and Thomas's gradient-wind question are answered in
 - [x] Blocking schematic: left out for submission (Jan 2026-11-24); candidate for a revision, after the independent review's changes (no Germany focus, map-mean -5 % in the caption, widen highs too, label every panel idealised).
 
 ### Housekeeping (not blocking)
-- [ ] Prepare the Zenodo archive contents: event series, figure data, CMIP6 file lists (`dunkelflaute/results/cmip6/used_files/`).
+- [x] Prepare the Zenodo archive contents (2026-11-29): staged at `/work/ab0246/a270092/zenodo/dunkelflaute_data/` (229 files, 22 GB, README, MANIFEST.tsv with sha256, zenodo_metadata.json with all ORCIDs), including the 5 degree box series and the trained wind and solar models; upload bundle of 9 zips plus README and manifest in `/work/ab0246/a270092/zenodo/upload/` (Zenodo limit 100 files). Scripts `stage_zenodo.py`, `add_grid5_models.sh` beside it. Still to do: Jan reserves the DOI and uploads; fill the paper and code DOIs in the metadata.
 - [x] CMIP6 copy to `/work/ab0246/cmip6/data` (job 29242711 left 3,320 MPI-ESM1-2-LR LUMIP files behind on "Too many levels of symbolic links"; they read as plain files on 2026-11-28 and job 29347485, `jobs/copy_cmip6_missing.sbatch`, copied them). All 18,374 files of ALL.txt present with source sizes, 0 symlinks; `results/cmip6/used_files/missing_after_copy.txt` empty. Still to commit: `jobs/copy_cmip6_missing.sbatch` and the empty missing list, with the next analysis commit.
 - [ ] Overleaf: post the replies to Gerrit's comments and resolve them.
 
