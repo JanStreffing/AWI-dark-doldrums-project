@@ -102,11 +102,11 @@ text left. Gerrit's comments and Thomas's gradient-wind question are answered in
 ### Blocking submission
 - [x] Trim `paper/sections/results_mechanism.tex` (done 2026-11-28, 3,114 -> 2,970 running words). Cuts proposed, checked by an independent reviewer and approved by Jan: winter-mean G sentence (ED Fig. 3 now cited in 1.6), station and EC-Earth3 sentences in 1.6, 1000 hPa ratio to G (agreement now stated as wind speed, tab:levels), afforestation qualifier, Germany sentences merged, frequency-part median and a repeated "main Dunkelflaute regime".
 - [ ] Fill the back-matter placeholders in `paper/main.tex`:
-  - [ ] Zenodo DOI for the data (event series, per-K fields, figure data).
+  - [x] Zenodo DOI for the data: 10.5281/zenodo.24695706 (published 2026-12-01).
   - [x] GitHub URL: https://github.com/JanStreffing/dunkelflaute-warming (public, MIT, created 2026-11-24, fresh history; first snapshot of the analysis scripts, job scripts, figure scripts and CMIP6 file lists pushed; clone at `/work/ab0246/a270092/software/dunkelflaute-warming`). URL in the Code availability.
-  - [ ] Before submission: refresh the snapshot if code changed (refreshed and pushed 2026-11-28, edf32ec; README with the new title 860afde), then tag `submission-v1` and push the tag.
-  - [ ] Zenodo DOI for the code: connect the repository to Zenodo (GitHub integration) so the `submission-v1` release gets a DOI, or reserve a DOI by hand.
-  - [ ] Funding of the authors (Acknowledgements): J.S. done 2026-11-24 (EERIE, LIQUIDICE, CAP7); the other authors asked in the final-round email.
+  - [x] Before submission: refresh the snapshot if code changed (refreshed and pushed 2026-11-28, edf32ec; README with the new title 860afde), then tag `submission-v1` and push the tag.
+  - [x] Zenodo DOI for the code: tag and release submission-v1 (2026-12-01), version DOI 10.5281/zenodo.24721455, concept DOI 10.5281/zenodo.24721454; .zenodo.json in the repository.
+  - [x] Funding of the authors (Acknowledgements, 2026-12-01: Y.C. and G.L. i2B, T.J. EERIE for now, J.W. none): J.S. done 2026-11-24 (EERIE, LIQUIDICE, CAP7); the other authors asked in the final-round email.
   - [ ] Access route for the EERIE and the 9/31 km AWI-CM3 output (source comment in Data availability); decide whether the 100 km runs go to Zenodo or stay "on request".
 - [ ] Co-author sign-off on the current version. Diff since the version sent on 24 November: `paper/diff_2026-11-24_to_2026-11-28.pdf` (51 pages, `bash scripts/make_diff.sh <ref>`; rebuild after the trim). Send the gradient-wind email to Thomas and the others.
   - [ ] Recheck the Ghosh et al. preprint (IFS-FESOM) for a journal version just before submission.
